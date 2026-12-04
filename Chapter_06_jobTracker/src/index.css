@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/fraunces/index.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --color-coral: #f08a74;
+}
+
+/* ---- Light theme: warm cream neutrals + coral accent (replaces Tailwind's slate and blue scales) ---- */
+:root {
+  --color-slate-50: #fbf8f4; --color-slate-100: #f4eee7; --color-slate-200: #e8dfd5; --color-slate-300: #d3c7ba;
+  --color-slate-400: #a09284; --color-slate-500: #766a5f; --color-slate-600: #5a5047; --color-slate-700: #3f3832;
+  --color-slate-800: #2a2521; --color-slate-900: #1c1917; --color-slate-950: #110f0e;
+  --color-blue-50: #fdf0ec; --color-blue-100: #fbdfd7; --color-blue-200: #f6c3b5; --color-blue-300: #f0a08c;
+  --color-blue-400: #ea8068; --color-blue-500: #e2644a; --color-blue-600: #d4513a; --color-blue-700: #b84330;
+  --color-blue-800: #92352a; --color-blue-900: #6f2a22; --color-blue-950: #3f1814;
+}
+/* ---- Dark theme: deep navy surfaces ---- */
+html.dark {
+  color-scheme: dark;
+  --color-slate-50: #f5f3f0; --color-slate-100: #ece8e3; --color-slate-200: #dad6d2; --color-slate-300: #b7b5bd;
+  --color-slate-400: #8c8d9b; --color-slate-500: #6b6f82; --color-slate-600: #4b5066; --color-slate-700: #2d3245;
+  --color-slate-800: #1c2030; --color-slate-900: #131622; --color-slate-950: #0a0c13;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; background: #ece4da;
+  background-image: radial-gradient(60rem 30rem at 0% 100%, rgb(240 138 116 / .18), transparent 60%), radial-gradient(50rem 26rem at 100% 0%, rgb(240 138 116 / .10), transparent 60%);
+}
+html.dark body {
+  background: #06070c;
+  background-image: radial-gradient(60rem 30rem at 0% 100%, rgb(240 138 116 / .22), transparent 60%), radial-gradient(50rem 26rem at 100% 0%, rgb(240 138 116 / .08), transparent 60%);
+}
+.font-display { font-family: var(--font-display); font-optical-sizing: auto; font-variation-settings: "SOFT" 0, "WONK" 0; letter-spacing: -0.01em; }
+
+/* Visible keyboard focus everywhere */
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid #ea8068; outline-offset: 2px;
+}
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+
+.thin-scroll { scrollbar-width: thin; scrollbar-color: rgb(148 150 170 / .4) transparent; }
+
+/* Coral glow frame for the main shell and the highlighted card */
+.shell { box-shadow: 0 0 0 1px rgb(240 138 116 / .22), 0 30px 80px -30px rgb(0 0 0 / .6); }
+.ring-progress { transition: stroke-dashoffset .8s ease; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
