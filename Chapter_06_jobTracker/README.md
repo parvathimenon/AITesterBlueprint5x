@@ -5,6 +5,22 @@ A local-first job application tracker: a Kanban board, reminders, interview trac
 **Live:** https://job-tracker-rho-seven-47.vercel.app  
 Click **Load demo data** on the empty board to explore with fictional jobs and resumes.
 
+## Key features
+
+- **Command-center dashboard:** A focus card, interview-rate ring, response and offer funnel, pipeline timeline and upcoming interviews, all powered by your application data.
+- **Drag-and-drop board:** Move jobs through 6 stages, from Wishlist to Rejected, with a status timeline recorded each time a job moves.
+- **AI tools powered by Groq:** JD-to-resume matching, best-resume recommendations, tailored interview questions, and recruiter, referral, follow-up and thank-you messages. Bring your own Groq API key to enable AI features.
+- **Evidence-backed match score:** Get a 0–100 score for any job, with matched and missing requirements, supported by resume evidence and verification indicators (✓ / ≈ / ⚠). Requires a job description, a resume and your Groq key.
+- **Smart reminders:** Track follow-up dates with overdue and due-today badges, 7+ day application nudges, one-click 3-day snooze, and a notification bell with an attention list.
+- **Calendar with .ics export:** A monthly view of interviews, follow-ups and applications, with export of upcoming events as a standard .ics file you can import into Google Calendar, Apple Calendar or Outlook, including optional alarms.
+- **Interview tracker:** Log every round with dates, interviewer details and preparation notes, and see upcoming rounds directly on job cards.
+- **Resume analytics:** Save multiple named resume versions and compare their application and interview performance in Insights.
+- **Timing insights:** Track days to first response, posting-to-application time, interview-to-offer time and applications inactive for 14+ days.
+- **Recruiter and referral contacts:** Store contact names and email addresses against each job, with one-click email access.
+- **Detailed job profiles and filters:** Track location, work mode, job type, priority, tags, posting date and job description, with filters for resume, work mode, job type, tags, starred jobs and overdue follow-ups.
+- **Local-first data storage:** No application backend or account required. Jobs and resumes are stored locally in your browser using IndexedDB. AI processing uses Groq when requested.
+- **Easy to try and back up:** Load removable demo data, export your application data as JSON and restore it later, including saved resumes.
+
 ![Dashboard](docs/dashboard.png)
 
 | Board | Insights |
@@ -15,7 +31,7 @@ Click **Load demo data** on the empty board to explore with fictional jobs and r
 |---|---|---|
 | ![Timeline](docs/timeline.png) | ![AI match](docs/ai-match.png) | ![Light](docs/dashboard-light.png) |
 
-## Features
+## Feature details
 
 **Navigation**
 - A collapsible left sidebar (Dashboard, Board, Calendar, Insights) with an attention badge, plus Add job, AI setup, Data menu and theme toggle at the bottom. It is an icon rail on laptops so the six-column board keeps its width, expanded by default on wide screens (1600px+), and remembers your choice. On phones it becomes a bottom tab bar.
